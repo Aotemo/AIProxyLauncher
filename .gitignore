@@ -1,0 +1,16 @@
+*.exe
+*.pdb
+*.err
+*.out
+*.bak
+*.tmp
+*.lnk
+apps.xml
+result.txt
+before.png
+after.png
+embedded.png
+shell48.png
+.vs/
+bin/
+obj/
