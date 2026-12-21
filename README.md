@@ -1,6 +1,6 @@
 ﻿<p align="center"><img src="Mark.png" width="84" alt="AI Proxy Launcher"></p>
 
-# AI Proxy Launcher 1.3.2-preview
+# AI Proxy Launcher 1.3.2
 
 Windows 单文件启动器。为 ChatGPT、Antigravity 和自选的本地应用分别指定启动模式和 HTTP 代理。启动后自动退出，不修改系统代理。
 
@@ -43,7 +43,7 @@ ChatGPT 和 Antigravity 使用普通或 Chromium 模式，默认 Chromium。新�
 
 启动参数和环境变量适合能识别这些设置的客户端。子进程、独立服务、UDP 或忽略代理的组件仍可能直连。检测成功只证明启动器能访问对应端口或 URL。
 
-1.3.1 保留单文件、无常驻服务的设计。需要强制全流量代理或断线阻断时，应由具备按进程分流和流量控制能力的网络客户端负责，并另行验证 DNS、IPv6、UDP、子进程及断线行为。工作区的 Python 离线路由原型只做规则判断，没有接管流量。
+1.3.2 保留单文件、无常驻服务的设计。需要强制全流量代理或断线阻断时，应由具备按进程分流和流量控制能力的网络客户端负责，并另行验证 DNS、IPv6、UDP、子进程及断线行为。工作区的 Python 离线路由原型只做规则判断，没有接管流量。
 
 ## 构建和测试
 
