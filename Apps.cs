@@ -48,10 +48,14 @@ partial class Launcher {
             MessageBox.Show(ui,ex.Message,"未保存");return false;
         }
     }
-    static void AddFiles(Window ui,string[] files){
-        var additions=new List<Entry>();
+    static HashSet<string> ExistingPaths(){
         var existing=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(var e in Apps){try{existing.Add(e.BuiltIn?Locate(e.Key):e.Key);}catch{}}
+        return existing;
+    }
+    static void AddFiles(Window ui,string[] files){
+        var existing=ExistingPaths();
+        var additions=new List<Entry>();
         foreach(string file in files){
             if(!ValidPath(file)||!File.Exists(file)||!existing.Add(Path.GetFullPath(file)))continue;
             additions.Add(new Entry{Key=file,Mode=1});
@@ -106,18 +110,21 @@ partial class Launcher {
         if(!e.BuiltIn)MenuAction(menu,"从列表移除",()=>RemoveEntry(ui,e));
         return menu;
     }
-    static void Toolbar(Window ui,WrapPanel panel){
-        var bar=new Canvas{Width=508,Height=76};
-        var add=ActionButton(ui,"＋ 添加应用",117);
-        add.Click+=delegate{
+    static void PickFiles(Window ui){
             var pick=new Microsoft.Win32.OpenFileDialog{Filter="Windows 应用 (*.exe)|*.exe",Multiselect=true,Title="选择可信的本机应用"};
             if(pick.ShowDialog(ui)==true)AddFiles(ui,pick.FileNames);
-        };
-        var routes=ActionButton(ui,"代理设置",106);
+    }
+    static void Toolbar(Window ui,WrapPanel panel){
+        var bar=new Canvas{Width=508,Height=76};
+        var find=ActionButton(ui,"查找应用",94);
+        find.Click+=delegate{FindApps(ui);};
+        var add=ActionButton(ui,"选 EXE",80);
+        add.Click+=delegate{PickFiles(ui);};
+        var routes=ActionButton(ui,"代理设置",94);
         routes.Click+=delegate{EditRoutes(ui);};
-        var import=ActionButton(ui,"导入",71);import.Click+=delegate{Transfer(ui,true);};
-        var export=ActionButton(ui,"导出",71);export.Click+=delegate{Transfer(ui,false);};
-        var theme=ActionButton(ui,Theme+" ▾",92);
+        var import=ActionButton(ui,"导入",60);import.Click+=delegate{Transfer(ui,true);};
+        var export=ActionButton(ui,"导出",60);export.Click+=delegate{Transfer(ui,false);};
+        var theme=ActionButton(ui,Theme+" ▾",78);
         var menu=new ContextMenu();
         foreach(string value in new[]{"系统","浅色","深色"}){
             MenuAction(menu,value,()=>{
@@ -125,7 +132,7 @@ partial class Launcher {
             });
         }
         theme.ToolTip="外观主题";theme.Click+=delegate{menu.PlacementTarget=theme;menu.IsOpen=true;};
-        Put(bar,add,6,4);Put(bar,routes,132,4);Put(bar,import,247,4);Put(bar,export,327,4);Put(bar,theme,407,4);
+        Put(bar,find,6,4);Put(bar,add,106,4);Put(bar,routes,192,4);Put(bar,import,292,4);Put(bar,export,358,4);Put(bar,theme,424,4);
         Put(bar,Label("拖入 EXE 添加，拖动图标排序。设置自动保存，切换模式前请退出应用。",12,"#596482",498),8,50);
         panel.Children.Add(bar);
     }

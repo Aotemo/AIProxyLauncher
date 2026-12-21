@@ -72,7 +72,22 @@ partial class Launcher {
         WriteShortcut(Path.Combine(Environment.CurrentDirectory,"demo.lnk"),app);
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic link=shell.CreateShortcut(Path.Combine(Environment.CurrentDirectory,"demo.lnk"));
-        string args=link.Arguments;
+        var found=new System.Collections.Generic.Dictionary<string,Candidate>(StringComparer.OrdinalIgnoreCase);
+        link.TargetPath=file;link.Save();
+        ScanLinks(found,Environment.CurrentDirectory,false,CancellationToken.None);
+        Assert(found.Count==0,"ignore shortcuts requiring arguments");
+        string originalArgs=link.Arguments;
+        link.Arguments="";link.Save();
+        ScanLinks(found,Environment.CurrentDirectory,false,CancellationToken.None);
+        Offer(found,file,"other","test");
+        Assert(found.Count==1&&found[file].Matches("DEMO")&&found[file].Matches("sample.EXE"),"find by shortcut and file name, suppress duplicates");
+        if(Environment.GetEnvironmentVariable("AIPL_DISCOVERY_SMOKE")=="1"){
+            var existing=ExistingPaths();
+            var results=Task.Run(()=>Discover(existing,CancellationToken.None)).Result;
+            Assert(results.All(x=>File.Exists(x.Path)&&!existing.Contains(x.Path)),"discovery filters");
+            foreach(var group in results.GroupBy(c=>c.Source))Console.WriteLine(group.Key+" "+group.Count());
+        }
+        string args=originalArgs;
         app.Mode=0;app.ProfileId="default";
         var pinned=SelectEntry(args.Split(' '));
         Assert(pinned.Id==id&&pinned.Mode==2&&pinned.Route.Port==7890&&app.Mode==0,"pinned shortcut");

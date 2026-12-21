@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 [assembly:System.Reflection.AssemblyTitle("AI Proxy Launcher")]
-[assembly:System.Reflection.AssemblyVersion("1.3.1.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("1.3.1")]
+[assembly:System.Reflection.AssemblyVersion("1.3.2.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("1.3.2-preview")]
 
 partial class Launcher {
     const string Family = "OpenAI.Codex_2p2nqsd0c76g0";
