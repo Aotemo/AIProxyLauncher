@@ -6,14 +6,14 @@ Push-Location $PSScriptRoot
 try {
     & "$fx\csc.exe" /nologo /target:winexe "/out:$tempDir\Sample.exe" Sample.cs
     if ($LASTEXITCODE) { throw 'Sample build failed' }
-    & "$fx\csc.exe" /nologo "/out:$tempDir\Tests.exe" /main:Tests /codepage:65001 @refs /r:System.Management.dll /r:System.Windows.Forms.dll /resource:Chooser.xaml /resource:Mark.png /resource:AGY.png /resource:ChatGPT.png /r:System.Xml.Linq.dll /r:System.Drawing.dll Launcher.cs UI.cs Apps.cs Tests.cs
+    & "$fx\csc.exe" /nologo "/out:$tempDir\Tests.exe" /main:Tests /codepage:65001 @refs /r:System.Management.dll /r:System.Windows.Forms.dll /resource:Chooser.xaml /resource:Mark.png /resource:AGY.png /resource:ChatGPT.png /r:System.Xml.Linq.dll /r:System.Drawing.dll Launcher.cs UI.cs Apps.cs Settings.cs Dialogs.cs /r:Microsoft.CSharp.dll Tests.cs
     if ($LASTEXITCODE) { throw 'Test build failed' }
     Set-Location $tempDir.FullName
     .\Tests.exe
     if ($LASTEXITCODE) { throw 'Tests failed' }
 } finally {
     Pop-Location
-    foreach ($name in 'Sample.exe','Tests.exe','result.txt') {
+    foreach ($name in 'Sample.exe','Tests.exe','result.txt','apps.xml','apps.xml.bak','launcher.log','test.png','demo.lnk','demo.png') {
         $file=Join-Path $tempDir.FullName $name
         if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
     }

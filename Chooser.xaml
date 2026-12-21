@@ -27,8 +27,8 @@
 <ScrollViewer x:Name="List" Canvas.Left="16" Canvas.Top="126" Width="532" Height="184" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 <WrapPanel x:Name="Cards" Width="508" HorizontalAlignment="Left" Margin="4,0,0,0"/>
 </ScrollViewer><Ellipse x:Name="Dot" Canvas.Left="34" Canvas.Bottom="28" Width="8" Height="8" Fill="#8894AD"/>
-<TextBlock x:Name="Status" Text="正在检测端口" Canvas.Left="50" Canvas.Bottom="24" FontSize="13" Foreground="#53617F"/>
-<TextBlock Text="HTTP   127.0.0.1:10808" FontFamily="Consolas" FontSize="14" Foreground="#586583" Canvas.Right="30" Canvas.Bottom="23"/>
+<TextBlock MaxWidth="245" TextTrimming="CharacterEllipsis" x:Name="Status" Text="正在检测端口" Canvas.Left="50" Canvas.Bottom="24" FontSize="13" Foreground="#53617F"/>
+<TextBlock x:Name="Endpoint" Text="" MaxWidth="230" TextTrimming="CharacterEllipsis" FontFamily="Consolas" FontSize="14" Foreground="#586583" Canvas.Right="30" Canvas.Bottom="23"/>
 <Button x:Name="Min" Style="{StaticResource Small}" Canvas.Top="16" Canvas.Left="476" ToolTip="最小化"><Path Stroke="#414D70" StrokeThickness="1.5" Data="M 0 0 H 12"/></Button>
 <Button x:Name="Quit" Style="{StaticResource Small}" Canvas.Top="16" Canvas.Left="512" ToolTip="关闭"><Path Stroke="#414D70" StrokeThickness="1.5" Data="M 0 0 L 11 11 M 11 0 L 0 11"/></Button>
 </Canvas></Border></Window>
